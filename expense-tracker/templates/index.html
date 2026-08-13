@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Expense Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="masthead-left">
+      <span class="masthead-mark">§</span>
+      <div>
+        <h1 class="masthead-title">Ledger</h1>
+        <p class="masthead-sub">Personal statement of account</p>
+      </div>
+    </div>
+    <div class="masthead-right">
+      <span class="masthead-date" id="todayDate"></span>
+    </div>
+  </header>
+
+  <section class="summary-strip">
+    <div class="stamp-card stamp-income">
+      <span class="stamp-label">Total Income</span>
+      <span class="stamp-value mono" id="totalIncome">—</span>
+    </div>
+    <div class="stamp-card stamp-expense">
+      <span class="stamp-label">Total Expense</span>
+      <span class="stamp-value mono" id="totalExpense">—</span>
+    </div>
+    <div class="stamp-card stamp-balance">
+      <span class="stamp-label">Net Balance</span>
+      <span class="stamp-value mono" id="totalBalance">—</span>
+    </div>
+  </section>
+
+  <main class="ledger-main">
+
+    <section class="panel panel-form">
+      <h2 class="panel-title"><span class="eyebrow">New entry</span>Record a transaction</h2>
+      <form id="txnForm" class="txn-form">
+        <div class="field-row">
+          <label>
+            Type
+            <select name="type" id="f_type" required>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </label>
+          <label>
+            Amount
+            <input type="number" name="amount" id="f_amount" step="0.01" min="0.01" placeholder="0.00" required>
+          </label>
+        </div>
+        <div class="field-row">
+          <label>
+            Category
+            <input type="text" name="category" id="f_category" placeholder="Groceries, Rent, Salary…" required>
+          </label>
+          <label>
+            Date
+            <input type="date" name="txn_date" id="f_date" required>
+          </label>
+        </div>
+        <label class="field-full">
+          Note
+          <input type="text" name="description" id="f_description" placeholder="Optional description">
+        </label>
+        <button type="submit" class="btn-primary" id="submitBtn">Add to ledger</button>
+      </form>
+    </section>
+
+    <section class="panel panel-table">
+      <div class="panel-title-row">
+        <h2 class="panel-title"><span class="eyebrow">Register</span>Transaction history</h2>
+        <div class="filters">
+          <input type="month" id="filterMonth">
+          <select id="filterType">
+            <option value="">All types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <button id="clearFilters" class="btn-ghost">Clear</button>
+        </div>
+      </div>
+
+      <table class="ledger-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Note</th>
+            <th class="right">Amount</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="txnBody">
+          <tr><td colspan="5" class="empty-row">Loading entries…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel panel-reports">
+      <h2 class="panel-title"><span class="eyebrow">Statement</span>Category breakdown</h2>
+      <div id="categoryBars" class="category-bars"></div>
+    </section>
+
+  </main>
+
+  <div id="editDialog" class="dialog-backdrop hidden">
+    <div class="dialog">
+      <h3>Edit entry</h3>
+      <form id="editForm">
+        <input type="hidden" id="e_id">
+        <div class="field-row">
+          <label>
+            Type
+            <select id="e_type">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </label>
+          <label>
+            Amount
+            <input type="number" id="e_amount" step="0.01" min="0.01" required>
+          </label>
+        </div>
+        <div class="field-row">
+          <label>
+            Category
+            <input type="text" id="e_category" required>
+          </label>
+          <label>
+            Date
+            <input type="date" id="e_date" required>
+          </label>
+        </div>
+        <label class="field-full">
+          Note
+          <input type="text" id="e_description">
+        </label>
+        <div class="dialog-actions">
+          <button type="button" class="btn-ghost" id="cancelEdit">Cancel</button>
+          <button type="submit" class="btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
